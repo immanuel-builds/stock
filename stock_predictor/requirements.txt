@@ -3,3 +3,5 @@ yfinance
 numpy
 scikit-learn
 requests
+matplotlib
+joblib

@@ -7,6 +7,7 @@ and calling the appropriate functions from the data_collection module.
 
 from modules.data_collection import fetch_stock_data, validate_ticker, save_to_csv, display_stock_summary
 from modules.preprocessing import load_raw_data, clean_data, prepare_features_and_target, scale_data, split_and_save_data
+from modules.prediction import train_models, evaluate_model, save_trained_model, plot_predictions, plot_error_distribution
 import os
 
 def main():
@@ -72,8 +73,31 @@ def main():
             print("\n[✔] Preprocessing Module Completed Successfully!")
             print(f"[✔] Ready for Machine Learning Training.")
 
+            print("\n==================================================")
+            print("   MODULE 3: MACHINE LEARNING PREDICTION         ")
+            print("==================================================")
+
+            # Step 11: Train Models
+            lr_model, rf_model = train_models(X_train_scaled, y_train)
+
+            if lr_model and rf_model:
+                # Step 12: Evaluate Linear Regression
+                lr_preds, lr_metrics = evaluate_model(lr_model, X_test_scaled, y_test, "Linear Regression")
+                plot_predictions(y_test, lr_preds, "Linear Regression", ticker)
+                plot_error_distribution(y_test, lr_preds, "Linear Regression")
+                save_trained_model(lr_model, "linear_regression.pkl")
+
+                # Step 13: Evaluate Random Forest
+                rf_preds, rf_metrics = evaluate_model(rf_model, X_test_scaled, y_test, "Random Forest")
+                plot_predictions(y_test, rf_preds, "Random Forest", ticker)
+                plot_error_distribution(y_test, rf_preds, "Random Forest")
+                save_trained_model(rf_model, "random_forest.pkl")
+
+                print("\n[✔] Prediction Module Completed Successfully!")
+                print("[✔] Models and Visualization graphs generated.")
+
         print("\n==================================================")
-        print("   MODULE 1 & 2 COMPLETED                       ")
+        print("   ALL MODULES (1, 2, 3) COMPLETED              ")
         print("==================================================")
     else:
         print("[!] Failed to retrieve data. Please try again.")

@@ -12,6 +12,7 @@ Tech Stack:
 import yfinance as yf
 import pandas as pd
 import os
+import requests
 
 def fetch_stock_data(ticker, start_date, end_date):
     """
@@ -44,8 +45,6 @@ def fetch_stock_data(ticker, start_date, end_date):
         # Gracefully handling errors like internet connection or API issues
         print(f"[!] An error occurred during data fetching: {e}")
         return None
-
-import requests
 
 def check_internet():
     """
