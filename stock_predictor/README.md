@@ -3,7 +3,7 @@
 ## Project Overview
 This project aims to predict stock prices using historical market data and machine learning models. It is designed as a BCA final year project to demonstrate data collection, preprocessing, prediction, and visualization.
 
-This repository contains **Module 1: Data Collection**, which is the foundation of the ML pipeline.
+This repository contains **Module 1: Data Collection** and **Module 2: Data Preprocessing**, which form the foundation of the ML pipeline.
 
 ## Module 1: Data Collection
 The purpose of this module is to fetch historical stock data from Yahoo Finance and store it locally for further analysis.
@@ -83,6 +83,56 @@ This Data Collection module is the first step. Here is how it connects to future
 1. **Preprocessing**: The `raw_stock_data.csv` will be cleaned (handling missing values, adding technical indicators like Moving Averages).
 2. **ML Prediction**: The cleaned data will be used to train models like LSTM (Long Short-Term Memory) or Linear Regression.
 3. **Visualization**: Tools like Matplotlib or Streamlit will be used to create interactive charts from the saved data.
+
+## Module 2: Data Preprocessing
+The goal of this module is to transform raw stock data into a clean, machine-learning-ready format.
+
+### Features
+- **Data Cleaning**: Removes duplicates and handles missing values using forward fill.
+- **Feature Engineering**: Selects key features (Open, High, Low, Close, Volume) and creates a 'Target' variable (Next Day Closing Price).
+- **Data Scaling**: Normalizes data using `MinMaxScaler` to ensure all features are in the same range (0-1).
+- **Data Splitting**: Divides the dataset into Training and Testing sets (80/20 split) to evaluate model performance later.
+
+---
+
+## Technical Explanations
+
+### Why is Preprocessing Important?
+Machine learning models are only as good as the data you give them. Raw data often contains noise, missing values, or outliers that can confuse the model. Preprocessing ensures:
+1. **Consistency**: Data types are uniform.
+2. **Accuracy**: Missing values don't break the training process.
+3. **Performance**: Scaling helps models converge faster and perform better.
+
+### Feature Engineering
+Feature engineering is the process of using domain knowledge to create new variables (features) that help machine learning algorithms work better.
+In this project, we create a **Target** variable by shifting the 'Close' price by -1. This means for today's data, we are trying to predict tomorrow's price.
+
+### MinMaxScaler vs StandardScaler
+- **MinMaxScaler**: Rescales the data to a fixed range, usually 0 to 1. Use this when you don't know the distribution of your data or when you know the distribution is not Gaussian (Normal). It is very common in Stock Price prediction.
+- **StandardScaler**: Rescales data so that it has a mean of 0 and a standard deviation of 1. Use this when your data follows a Gaussian distribution.
+
+### Train-Test Split
+We split the data into two sets:
+1. **Training Set**: Used to "teach" the model the patterns in the data.
+2. **Testing Set**: Used to "test" the model on unseen data to see if it can actually predict accurately.
+For stock data, we use `shuffle=False` during the split because the order of days matters (Time Series).
+
+---
+
+## Troubleshooting & Debugging (Module 2)
+
+### Common Student Mistakes
+1. **Data Leakage**: Scaling the entire dataset before splitting. Always `fit` the scaler on training data ONLY and then `transform` the test data.
+2. **Shuffling Time Series**: Shuffling stock data breaks the chronological order, making the "Next Day" prediction logic invalid.
+3. **Not Handling NaNs**: Missing values will cause errors in Scikit-Learn. Always use `df.ffill()` or `df.dropna()`.
+
+---
+
+## Future Scalability
+The cleaned and split datasets in `data/processed/` are now ready for:
+1. **Regression Models**: Linear Regression, Random Forest, or SVR.
+2. **Deep Learning**: LSTM (Long Short-Term Memory) networks which are excellent for time-series data.
+3. **Real-time systems**: This pipeline can be automated to fetch and clean data every day for live predictions.
 
 ---
 **Project Developed by:** [Your Name]

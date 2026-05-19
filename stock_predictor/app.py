@@ -6,6 +6,7 @@ and calling the appropriate functions from the data_collection module.
 """
 
 from modules.data_collection import fetch_stock_data, validate_ticker, save_to_csv, display_stock_summary
+from modules.preprocessing import load_raw_data, clean_data, prepare_features_and_target, scale_data, split_and_save_data
 import os
 
 def main():
@@ -50,7 +51,29 @@ def main():
         display_stock_summary(df)
 
         print("\n==================================================")
-        print("   MODULE 1: DATA COLLECTION COMPLETED          ")
+        print("   MODULE 2: DATA PREPROCESSING                  ")
+        print("==================================================")
+
+        # Step 7: Load and Clean
+        print("\n[*] Starting Preprocessing...")
+        df_cleaned = clean_data(df)
+
+        # Step 8: Feature Engineering
+        X, y = prepare_features_and_target(df_cleaned)
+
+        if X is not None and y is not None:
+            # Step 9: Split and Save
+            # This will save files to data/processed/
+            X_train, X_test, y_train, y_test = split_and_save_data(X, y)
+
+            # Step 10: Scaling (Bonus / Important for many ML models)
+            X_train_scaled, X_test_scaled, scaler = scale_data(X_train, X_test)
+
+            print("\n[✔] Preprocessing Module Completed Successfully!")
+            print(f"[✔] Ready for Machine Learning Training.")
+
+        print("\n==================================================")
+        print("   MODULE 1 & 2 COMPLETED                       ")
         print("==================================================")
     else:
         print("[!] Failed to retrieve data. Please try again.")
